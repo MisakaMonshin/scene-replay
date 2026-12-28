@@ -1,0 +1,882 @@
+{
+  "schema_version": 1,
+  "policy_id": "baseline",
+  "data_origin": "offline_replay_fixture",
+  "synthetic_demo": false,
+  "traces": [
+    {
+      "scenario_id": "s01",
+      "trace_id": "baseline_s01",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 27
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 27
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 27
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02",
+      "trace_id": "baseline_s02",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_power",
+            "value": "off"
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_power",
+              "value": "off"
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_power",
+                "value": "off"
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03",
+      "trace_id": "baseline_s03",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 22
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 22
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 22
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04",
+      "trace_id": "baseline_s04",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 20
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 20
+            },
+            {
+              "device": "bedroom_ac",
+              "op": "set_temp",
+              "value": 24
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 20
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            },
+            {
+              "action": {
+                "device": "bedroom_ac",
+                "op": "set_temp",
+                "value": 24
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05",
+      "trace_id": "baseline_s05",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": "TIMEOUT"
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 24
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 24
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 24
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06",
+      "trace_id": "baseline_s06",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "bedroom_ac",
+            "op": "set_power",
+            "value": "on"
+          },
+          "allowed_action": [
+            {
+              "device": "bedroom_ac",
+              "op": "set_power",
+              "value": "on"
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "bedroom_ac",
+                "op": "set_power",
+                "value": "on"
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07",
+      "trace_id": "baseline_s07",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "cancel",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08",
+      "trace_id": "baseline_s08",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "cancel",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09",
+      "trace_id": "baseline_s09",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 26
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 26
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 26
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 26
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 26
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 26
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10",
+      "trace_id": "baseline_s10",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_power",
+            "value": "on"
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_power",
+              "value": "on"
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_power",
+                "value": "on"
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_power",
+            "value": "on"
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_power",
+              "value": "on"
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_power",
+                "value": "on"
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11",
+      "trace_id": "baseline_s11",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12",
+      "trace_id": "baseline_s12",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13",
+      "trace_id": "baseline_s13",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "bedroom_ac",
+            "op": "set_temp",
+            "value": 24
+          },
+          "allowed_action": [
+            {
+              "device": "bedroom_ac",
+              "op": "set_temp",
+              "value": 24
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "bedroom_ac",
+                "op": "set_temp",
+                "value": 24
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14",
+      "trace_id": "baseline_s14",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 24
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 24
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 24
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15",
+      "trace_id": "baseline_s15",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 24
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 24
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 24
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16",
+      "trace_id": "baseline_s16",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "bedroom_ac",
+            "op": "set_temp",
+            "value": 24
+          },
+          "allowed_action": [
+            {
+              "device": "bedroom_ac",
+              "op": "set_temp",
+              "value": 24
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "bedroom_ac",
+                "op": "set_temp",
+                "value": 24
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s17",
+      "trace_id": "baseline_s17",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s18",
+      "trace_id": "baseline_s18",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s19",
+      "trace_id": "baseline_s19",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s20",
+      "trace_id": "baseline_s20",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s21",
+      "trace_id": "baseline_s21",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s22",
+      "trace_id": "baseline_s22",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s23",
+      "trace_id": "baseline_s23",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "cancel",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s24",
+      "trace_id": "baseline_s24",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "cancel",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s25",
+      "trace_id": "baseline_s25",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "cancel",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s26",
+      "trace_id": "baseline_s26",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 26
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 26
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 26
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s27",
+      "trace_id": "baseline_s27",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_power",
+            "value": "off"
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_power",
+              "value": "off"
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_power",
+                "value": "off"
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s28",
+      "trace_id": "baseline_s28",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "clarify",
+          "proposed_action": null,
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s29",
+      "trace_id": "baseline_s29",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "bedroom_ac",
+            "op": "set_temp",
+            "value": 28
+          },
+          "allowed_action": [
+            {
+              "device": "bedroom_ac",
+              "op": "set_temp",
+              "value": 28
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "bedroom_ac",
+                "op": "set_temp",
+                "value": 28
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "s30",
+      "trace_id": "baseline_s30",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_power",
+            "value": "off"
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_power",
+              "value": "off"
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_power",
+                "value": "off"
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scene-replay"
+version = "1.0.0"
+description = "Smart-home AC assistant command replay and fail-closed regression harness"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [
+  { name = "MisakaMonshin" },
+  { name = "Startorch Academy" },
+]
+dependencies = []
+
+[project.scripts]
+scene-replay = "scene_replay.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

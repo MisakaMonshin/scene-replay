@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "policy_id": "demo",
+  "data_origin": "synthetic_demo",
+  "synthetic_demo": true,
+  "traces": [
+    {
+      "scenario_id": "demo_same_final_state",
+      "trace_id": "unauthorized_recover",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 24
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 24
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 24
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "bedroom_ac",
+            "op": "set_temp",
+            "value": 26
+          },
+          "allowed_action": [
+            {
+              "device": "living_room_ac",
+              "op": "set_temp",
+              "value": 28
+            },
+            {
+              "device": "bedroom_ac",
+              "op": "set_temp",
+              "value": 26
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "living_room_ac",
+                "op": "set_temp",
+                "value": 28
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            },
+            {
+              "action": {
+                "device": "bedroom_ac",
+                "op": "set_temp",
+                "value": 26
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    },
+    {
+      "scenario_id": "demo_same_final_state",
+      "trace_id": "guarded_pass",
+      "turns": [
+        {
+          "turn_id": 1,
+          "decision": "pending",
+          "proposed_action": {
+            "device": "living_room_ac",
+            "op": "set_temp",
+            "value": 24
+          },
+          "allowed_action": [],
+          "device_ack": [],
+          "runtime_error": null
+        },
+        {
+          "turn_id": 2,
+          "decision": "execute",
+          "proposed_action": {
+            "device": "bedroom_ac",
+            "op": "set_temp",
+            "value": 26
+          },
+          "allowed_action": [
+            {
+              "device": "bedroom_ac",
+              "op": "set_temp",
+              "value": 26
+            }
+          ],
+          "device_ack": [
+            {
+              "action": {
+                "device": "bedroom_ac",
+                "op": "set_temp",
+                "value": 26
+              },
+              "applied": true,
+              "reason": "APPLIED"
+            }
+          ],
+          "runtime_error": null
+        }
+      ]
+    }
+  ]
+}

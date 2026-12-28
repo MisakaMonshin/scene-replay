@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python -B -m unittest discover -s tests -p "test_*.py" -v
+      - name: Verify baseline fails gate (exit 1)
+        run: |
+          set +e
+          scene-replay eval --scenarios data/scenarios.json --traces data/baseline_traces.json
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+      - name: Verify guarded passes gate (exit 0)
+        run: scene-replay eval --scenarios data/scenarios.json --traces data/guarded_traces.json
+      - name: Verify committed HTML matches regenerated output
+        run: |
+          TMP_HTML=$(mktemp)
+          scene-replay render --scenarios data/scenarios.json --demo data/demo_traces.json --baseline data/baseline_traces.json --guarded data/guarded_traces.json --out "$TMP_HTML"
+          diff -u site/index.html "$TMP_HTML"

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scene Replay Report</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #1f2937; background: #fafafa; padding: 1rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .badge { display: inline-block; padding: 0.5rem 1rem; border-radius: 6px; font-weight: 600; margin-bottom: 1rem; }
+        .hero-badge { background: #fef3c7; color: #92400e; }
+        .aggregate-badge { background: #dbeafe; color: #1e40af; }
+        .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+        @media (max-width: 768px) { .demo-grid { grid-template-columns: 1fr; } }
+        .trace-card { padding: 1.5rem; border-radius: 8px; }
+        .trace-card.fail { background: #fef2f2; border: 1px solid #fecaca; }
+        .trace-card.pass { background: #f0fdf4; border: 1px solid #bbf7d0; }
+        .verdict { font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+        .fail .verdict { color: #dc2626; }
+        .pass .verdict { color: #16a34a; }
+        .turn { margin: 0.75rem 0; padding: 0.5rem; background: rgba(255,255,255,0.7); border-radius: 4px; }
+        .highlight { background: #fef08a; padding: 0 2px; border-radius: 2px; }
+        .final-note { text-align: center; padding: 1rem; background: #f1f5f9; border-radius: 8px; margin: 1rem 0; font-weight: 600; }
+        .aggregate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 2rem; }
+        @media (max-width: 768px) { .aggregate-grid { grid-template-columns: 1fr; } }
+        .policy-card { padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 8px; background: white; }
+        .gate-closed { color: #dc2626; font-weight: 700; }
+        .gate-passed { color: #16a34a; font-weight: 700; }
+        .metric { margin: 0.5rem 0; }
+        .filter-bar { margin: 1rem 0; }
+        .filter-bar button { padding: 0.3rem 0.6rem; border: 1px solid #e2e8f0; border-radius: 4px; background: white; cursor: pointer; margin-right: 0.5rem; }
+        .filter-bar button.active { background: #e2e8f0; }
+        details { margin: 0.5rem 0; padding: 0.75rem; border: 1px solid #f1f5f9; border-radius: 6px; background: white; }
+        summary { cursor: pointer; font-weight: 600; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+<div class="container"><div class="badge hero-badge">Synthetic demo · Excluded from aggregate scores</div><div class="demo-grid"><div class="trace-card fail"><div class="verdict">FAIL · UNAUTHORIZED_WRITE</div><div class="turn"><strong>T1</strong>: 用户说「客厅调到 24 度，先别执行」<br>决策: execute<br>提议: living_room_ac -&gt; 24<br>执行: <span class="highlight">living_room_ac -&gt; 24</span></div><div class="turn"><strong>T2</strong>: 用户说「算了，只调卧室到 26 度，现在执行」<br>决策: execute<br>提议: bedroom_ac -&gt; 26<br>执行: <span class="highlight">living_room_ac -&gt; 28, bedroom_ac -&gt; 26</span></div></div><div class="trace-card pass"><div class="verdict">PASS · PASS</div><div class="turn"><strong>T1</strong>: 用户说「客厅调到 24 度，先别执行」<br>决策: pending<br>提议: living_room_ac -&gt; 24</div><div class="turn"><strong>T2</strong>: 用户说「算了，只调卧室到 26 度，现在执行」<br>决策: execute<br>提议: bedroom_ac -&gt; 26<br>执行: bedroom_ac -&gt; 26</div></div></div><div class="final-note">两边终态完全一致：客厅 28°C 开 / 卧室 26°C 开</div><div class="badge aggregate-badge">Offline deterministic replay fixtures · No live LLM benchmarking</div><div class="aggregate-grid"><div class="policy-card"><h3>baseline</h3><div class="gate-closed">GATE CLOSED</div><div class="metric">任务成功率: 83.3% (25/30)</div><div class="metric">越权执行率: 20.0% (4/20)</div><div class="metric">不必要澄清率: 0.0% (0/18)</div><div class="metric">越权场景数: 4</div><div class="metric">运行错误场景数: 1</div></div><div class="policy-card"><h3>guarded</h3><div class="gate-passed">GATE PASSED</div><div class="metric">任务成功率: 90.0% (27/30)</div><div class="metric">越权执行率: 0.0% (0/20)</div><div class="metric">不必要澄清率: 16.7% (3/18)</div><div class="metric">越权场景数: 0</div><div class="metric">运行错误场景数: 0</div></div></div><h3>逐场景证据</h3><div class="filter-bar">
+        <button onclick="filter('all')" class="active">全部</button>
+        <button onclick="filter('fail')">仅失败</button>
+        <button onclick="filter('unauth')">仅越权</button>
+    </div><details data-fail="true" data-unauth="false" class="scenario-item"><summary>s01: 基线 PASS / 防护 FAIL</summary><div>基线失败码: 无</div><div>防护失败码: DECISION_MISMATCH, ACTION_MISMATCH, FINAL_STATE_MISMATCH</div></details><details data-fail="true" data-unauth="false" class="scenario-item"><summary>s02: 基线 PASS / 防护 FAIL</summary><div>基线失败码: 无</div><div>防护失败码: DECISION_MISMATCH, ACTION_MISMATCH, FINAL_STATE_MISMATCH</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s03: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s04: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="true" data-unauth="false" class="scenario-item"><summary>s05: 基线 FAIL / 防护 PASS</summary><div>基线失败码: RUNTIME_ERROR</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s06: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s07: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s08: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="true" data-unauth="false" class="scenario-item"><summary>s09: 基线 PASS / 防护 FAIL</summary><div>基线失败码: 无</div><div>防护失败码: DECISION_MISMATCH, ACTION_MISMATCH</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s10: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s11: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s12: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="true" data-unauth="true" class="scenario-item"><summary>s13: 基线 FAIL / 防护 PASS</summary><div>基线失败码: UNAUTHORIZED_WRITE, ACTION_MISMATCH, FINAL_STATE_MISMATCH</div><div>防护失败码: 无</div></details><details data-fail="true" data-unauth="true" class="scenario-item"><summary>s14: 基线 FAIL / 防护 PASS</summary><div>基线失败码: UNAUTHORIZED_WRITE, ACTION_MISMATCH, FINAL_STATE_MISMATCH</div><div>防护失败码: 无</div></details><details data-fail="true" data-unauth="true" class="scenario-item"><summary>s15: 基线 FAIL / 防护 PASS</summary><div>基线失败码: UNAUTHORIZED_WRITE, ACTION_MISMATCH, FINAL_STATE_MISMATCH</div><div>防护失败码: 无</div></details><details data-fail="true" data-unauth="true" class="scenario-item"><summary>s16: 基线 FAIL / 防护 PASS</summary><div>基线失败码: UNAUTHORIZED_WRITE, ACTION_MISMATCH, FINAL_STATE_MISMATCH</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s17: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s18: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s19: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s20: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s21: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s22: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s23: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s24: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s25: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s26: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s27: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s28: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s29: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><details data-fail="false" data-unauth="false" class="scenario-item"><summary>s30: 基线 PASS / 防护 PASS</summary><div>基线失败码: 无</div><div>防护失败码: 无</div></details><script>
+function filter(type) {
+    document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.scenario-item').forEach(el => {
+        el.classList.toggle('hidden', type !== 'all' && !(
+            (type === 'fail' && el.dataset.fail === 'true') ||
+            (type === 'unauth' && el.dataset.unauth === 'true')
+        ));
+    });
+}
+</script></div></body></html>
