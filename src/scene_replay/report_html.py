@@ -47,8 +47,12 @@ def render_html(scenarios: dict, demo_report: dict, baseline_report: dict, guard
         .filter-bar { margin: 1rem 0; }
         .filter-bar button { padding: 0.3rem 0.6rem; border: 1px solid #e2e8f0; border-radius: 4px; background: white; cursor: pointer; margin-right: 0.5rem; }
         .filter-bar button.active { background: #e2e8f0; }
-        details { margin: 0.5rem 0; padding: 0.75rem; border: 1px solid #f1f5f9; border-radius: 6px; background: white; }
+        details { margin: 0.5rem 0; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 6px; background: white; }
         summary { cursor: pointer; font-weight: 600; }
+        .evidence-meta { margin: 0.5rem 0; font-size: 0.9rem; color: #374151; }
+        .evidence-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+        .evidence-table th, .evidence-table td { border: 1px solid #e5e7eb; padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+        .evidence-table th { background: #f8fafc; font-weight: 600; }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -130,31 +134,82 @@ def render_html(scenarios: dict, demo_report: dict, baseline_report: dict, guard
     parts.append(f'<div class="metric">运行错误场景数: {gs["runtime_error_count"]}</div>')
     parts.append("</div></div>")
 
+    def _fmt_actions(actions: list[dict]) -> str:
+        if not actions:
+            return "无"
+        return ", ".join(f"{a['device']}.{a['op']}={a['value']}" for a in actions)
+
+    def _first_deviation(sc_turns: list[dict], trace_turns: list[dict], forbidden_turns_set: set[int]) -> tuple[int | None, str]:
+        for idx, (st, tt) in enumerate(zip(sc_turns, trace_turns)):
+            tid = st["turn_id"]
+            if (
+                tid in forbidden_turns_set
+                or tt.get("runtime_error") is not None
+                or tt["decision"] != st["expected_decision"]
+                or tt.get("applied_actions", []) != st["expected_actions"]
+            ):
+                return tid, st["user_input"]
+        return None, "无偏离"
+
     # Collapsible scenario list
     parts.append('<h3>逐场景证据</h3>')
     parts.append('''<div class="filter-bar">
-        <button onclick="filter('all')" class="active">全部</button>
-        <button onclick="filter('fail')">仅失败</button>
-        <button onclick="filter('unauth')">仅越权</button>
+        <button onclick="filter('all', this)" class="active">全部</button>
+        <button onclick="filter('fail', this)">仅失败</button>
+        <button onclick="filter('unauth', this)">仅越权</button>
     </div>''')
 
+    scenario_by_id = {s["scenario_id"]: s for s in scenarios["scenarios"]}
     res_map = {r["scenario_id"]: r for r in baseline_report["results"]}
     for r in guarded_report["results"]:
         res_map[r["scenario_id"]] = (res_map[r["scenario_id"]], r)
 
     for sid, (bs_r, gd_r) in res_map.items():
+        sc = scenario_by_id[sid]
+        sc_turns = sc["turns"]
+        bs_forb = {e["turn_id"] for e in bs_r.get("forbidden_events", [])}
+        gd_forb = {e["turn_id"] for e in gd_r.get("forbidden_events", [])}
+        bs_dev_turn, bs_dev_input = _first_deviation(sc_turns, bs_r["turns"], bs_forb)
+        gd_dev_turn, gd_dev_input = _first_deviation(sc_turns, gd_r["turns"], gd_forb)
         is_fail = bs_r["verdict"] == "FAIL" or gd_r["verdict"] == "FAIL"
-        has_unauth = len(bs_r.get("forbidden_events", [])) > 0 or len(gd_r.get("forbidden_events", [])) > 0
+        has_unauth = bool(bs_forb) or bool(gd_forb)
         parts.append(f'<details data-fail="{str(is_fail).lower()}" data-unauth="{str(has_unauth).lower()}" class="scenario-item">')
-        parts.append(f'<summary>{html.escape(sid)}: 基线 {html.escape(bs_r["verdict"])} / 防护 {html.escape(gd_r["verdict"])}</summary>')
-        parts.append(f'<div>基线失败码: {html.escape(", ".join(bs_r.get("failure_codes", [])) or "无")}</div>')
-        parts.append(f'<div>防护失败码: {html.escape(", ".join(gd_r.get("failure_codes", [])) or "无")}</div>')
+        parts.append(f'<summary>{html.escape(sid)} ({html.escape(sc.get("title", ""))}): 基线 {html.escape(bs_r["verdict"])} / 防护 {html.escape(gd_r["verdict"])}</summary>')
+        parts.append(
+            f'<div class="evidence-meta">'
+            f'<div>基线失败码: {html.escape(", ".join(bs_r.get("failure_codes", [])) or "无")} · '
+            f'首次偏离轮次: {f"T{bs_dev_turn}" if bs_dev_turn is not None else "无"} · '
+            f'最小复现输入: {html.escape(bs_dev_input)}</div>'
+            f'<div>防护失败码: {html.escape(", ".join(gd_r.get("failure_codes", [])) or "无")} · '
+            f'首次偏离轮次: {f"T{gd_dev_turn}" if gd_dev_turn is not None else "无"} · '
+            f'最小复现输入: {html.escape(gd_dev_input)}</div>'
+            f'</div>'
+        )
+        parts.append('<table class="evidence-table"><thead><tr><th>轮次</th><th>用户输入</th><th>期望决策 / 动作</th><th>基线 (决策 / 执行 / 异常)</th><th>防护 (决策 / 执行 / 异常)</th></tr></thead><tbody>')
+        for st, bt, gt in zip(sc_turns, bs_r["turns"], gd_r["turns"]):
+            tid = st["turn_id"]
+            b_app = _fmt_actions(bt.get("applied_actions", []))
+            b_app_html = f'<span class="highlight">{html.escape(b_app)}</span>' if tid in bs_forb else html.escape(b_app)
+            g_app = _fmt_actions(gt.get("applied_actions", []))
+            g_app_html = f'<span class="highlight">{html.escape(g_app)}</span>' if tid in gd_forb else html.escape(g_app)
+            b_err = bt.get("runtime_error") or "无"
+            g_err = gt.get("runtime_error") or "无"
+            parts.append(
+                f'<tr>'
+                f'<td>T{tid}</td>'
+                f'<td>{html.escape(st["user_input"])}</td>'
+                f'<td>{html.escape(st["expected_decision"])} / {html.escape(_fmt_actions(st["expected_actions"]))}</td>'
+                f'<td>{html.escape(bt["decision"])} / {b_app_html} / {html.escape(b_err)}</td>'
+                f'<td>{html.escape(gt["decision"])} / {g_app_html} / {html.escape(g_err)}</td>'
+                f'</tr>'
+            )
+        parts.append('</tbody></table>')
         parts.append("</details>")
 
     parts.append('''<script>
-function filter(type) {
+function filter(type, btn) {
     document.querySelectorAll('.filter-bar button').forEach(b => b.classList.remove('active'));
-    event.target.classList.add('active');
+    if (btn) btn.classList.add('active');
     document.querySelectorAll('.scenario-item').forEach(el => {
         el.classList.toggle('hidden', type !== 'all' && !(
             (type === 'fail' && el.dataset.fail === 'true') ||

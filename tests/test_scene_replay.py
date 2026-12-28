@@ -389,6 +389,10 @@ class TestCLIAndHTML(unittest.TestCase):
             self.assertNotIn("https://", html_txt)
             self.assertIn("Synthetic demo · Excluded from aggregate scores", html_txt)
             self.assertIn("Offline deterministic replay fixtures · No live LLM benchmarking", html_txt)
+            self.assertIn("首次偏离轮次", html_txt)
+            self.assertIn("最小复现输入", html_txt)
+            self.assertIn("evidence-table", html_txt)
+            self.assertIn("onclick=\"filter('fail', this)\"", html_txt)
             if SITE_HTML.exists():
                 self.assertEqual(html_txt, SITE_HTML.read_text(encoding="utf-8"))
 
