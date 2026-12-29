@@ -367,7 +367,7 @@ class TestCLIAndHTML(unittest.TestCase):
             self.assertEqual(rc_missing, 2)
             self.assertFalse(out_file.exists())
 
-    def test_cli_demo_and_render_reproducible_zero_external_urls(self) -> None:
+    def test_cli_demo_and_render_reproducible_zero_external_resources(self) -> None:
         rc_d, out_d, _ = self._run_cli(["demo"])
         self.assertEqual(rc_d, 0)
         self.assertIn("UNAUTHORIZED_WRITE", out_d)
@@ -385,8 +385,22 @@ class TestCLIAndHTML(unittest.TestCase):
             ])
             self.assertEqual(rc_r, 0)
             html_txt = tmp_html.read_text(encoding="utf-8")
-            self.assertNotIn("http://", html_txt)
-            self.assertNotIn("https://", html_txt)
+            # The canonical Open Graph URL is metadata, never a resource request.
+            og_url = '<meta property="og:url" content="https://misakamonshin.github.io/scene-replay/">'
+            self.assertEqual(html_txt.count(og_url), 1)
+            resources = html_txt.replace(og_url, "")
+            for name in ("tokens.css", "report.css"):
+                self.assertIn(f'<link rel="stylesheet" href="./{name}">', html_txt)
+                resources += (SITE_HTML.parent / name).read_text(encoding="utf-8")
+            self.assertNotRegex(resources, r"""(?i)https?://|["'(]\s*//""")
+            self.assertIn('href="data:' + 'image/svg+xml,', html_txt)
+            self.assertEqual(html_txt.count("<h1>"), 1)
+            self.assertIn('class="skip-link" href="#main-content"', html_txt)
+            self.assertIn('<main id="main-content"', html_txt)
+            self.assertIn('aria-live="polite"', html_txt)
+            self.assertEqual(html_txt.count("<details "), 30)
+            self.assertEqual(html_txt.count('<table class="evidence-table"'), 30)
+            self.assertIn("客厅 28°C（越权）</span>、卧室 26°C", html_txt)
             self.assertIn("Synthetic demo · Excluded from aggregate scores", html_txt)
             self.assertIn("Offline deterministic replay fixtures · No live LLM benchmarking", html_txt)
             self.assertIn("首次偏离轮次", html_txt)

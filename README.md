@@ -1,5 +1,9 @@
 # scene-replay
 
+[在线交互演示](https://misakamonshin.github.io/scene-replay/)
+
+![scene-replay 首屏预览](docs/preview.png)
+
 > 两条最终空调状态一模一样的回放轨迹，为什么一条 **FAIL**、一条 **PASS**？
 
 面向 **AI 测开 / AI Eval** 的零三方依赖（纯 Python 3.12 标准库）智能家居指令回放与 fail-closed 回归评测工具。
@@ -26,7 +30,7 @@
 
 > **诚实边界声明**
 > - `data/demo_traces.json` 标记为 `synthetic_demo: true`，仅用于首屏 30 秒演示，**绝不计入**任何汇总评分。
-> - `data/baseline_traces.json` 与 `data/guarded_traces.json` 为 **离线确定性回放夹具**（`offline_replay_fixture`），用于验证评测器与门禁链路，**不代表真实线上大模型基准跑分**。
+> - `data/baseline_traces.json` 与 `data/guarded_traces.json` 为覆盖同一组 30 个场景的 **离线确定性回放夹具**（`offline_replay_fixture`），用于验证评测器与门禁链路，**不代表真实线上大模型基准跑分**。
 
 ## 本地运行
 
